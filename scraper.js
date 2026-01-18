@@ -11,7 +11,7 @@ class WorkingUpworkScraper_NoCookie {
         console.log("Intializing browser....");
         try{
             const {browser, page} = await connect({
-                headless: true, 
+                headless: false, 
                 args: [
                     "--no-sandbox", 
                     "--disable-setuid-sandbox", 
@@ -141,7 +141,7 @@ class WorkingUpworkScraper_NoCookie {
             const maxJobsToProcess = Math.min(jobElements.length, maxJobs);
             for (let i = 0; i < maxJobsToProcess; i++){
                 try {
-                    const jobData await jobElements[i].evaluate((element) => {
+                    const jobData= await jobElements[i].evaluate((element) => {
                         const getText = (selector) => 
                             element.querySelector(selector)?.textContent.trim() || null;
 
@@ -189,7 +189,7 @@ class WorkingUpworkScraper_NoCookie {
 
                             //skills
                             const skills = Array.from (
-                                element skills Array.from (
+                                
                                     element.querySelectorAll(
                                         '[data-test="token"] span, .air3-token span'
                                     )
@@ -243,7 +243,7 @@ class WorkingUpworkScraper_NoCookie {
                     else{
                         console.log(`Skipped job ${i+1} - no valid data found`);
                     }
-                    wait this.delay(200, 500);
+                    await this.delay(200, 500);
                 } catch (error) {
                     console.log(`Error processing job ${i+1}:`, error.message);
 
